@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاذك الهادئ | ✨</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fdfbfb;
+            margin: 0;
+            overflow-x: hidden;
+            color: #444;
+        }
+
+        /* الإيموجيز المتطايرة */
+        .emoji-fly {
+            position: fixed;
+            bottom: -50px;
+            z-index: -1;
+            font-size: 24px;
+            animation: flyUp 10s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes flyUp {
+            from { transform: translateY(0) rotate(0deg); left: var(--x); }
+            to { transform: translateY(-110vh) rotate(360deg); left: var(--x); }
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #fff5f5 0%, #f0f4ff 100%);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 { font-size: 2.8rem; color: #a389d4; margin: 0; font-weight: 300; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* أنيميشن السكاشن */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: scaleUp 0.8s ease-out;
+        }
+
+        .card:hover { transform: translateY(-10px) scale(1.02); background: #fff; }
+
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ألوان السكاشن الهادئة */
+        .s1 { border: 2px solid #ffdde1; background: #fff9f9; }
+        .s2 { border: 2px solid #d4fc79; background: #fbfff2; }
+        .s3 { border: 2px solid #a1c4fd; background: #f0f7ff; }
+        .s4 { border: 2px solid #e2ebf0; background: #f7fbfc; }
+        .s5 { border: 2px solid #ffd1ff; background: #fff5ff; }
+
+        .icon { font-size: 3.5rem; margin-bottom: 15px; animation: pulse 2s infinite; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .display-text { 
+            font-size: 1.25rem; 
+            line-height: 1.8; 
+            color: #555; 
+            margin: 20px 0; 
+            min-height: 100px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+
+        button {
+            background: #a389d4; color: white; border: none; padding: 15px 35px; border-radius: 30px;
+            font-size: 1.1rem; cursor: pointer; transition: 0.3s; align-self: center;
+            box-shadow: 0 4px 15px rgba(163, 137, 212, 0.3);
+        }
+        button:hover { background: #8e74be; transform: scale(1.05); }
+
+        /* سيكشن الصور (المفاجأة) */
+        #photo-wrap { display: none; width: 100%; height: 220px; border-radius: 20px; overflow: hidden; margin-bottom: 15px; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); cursor: zoom-in; }
+        #my-photo { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+
+        /* الـ Zoom (Modal) */
+        #photo-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            animation: fadeIn 0.3s;
+        }
+        #photo-modal img { max-width: 90%; max-height: 85%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="photo-modal" onclick="this.style.display='none'">
+        <img id="modal-img" src="">
+    </div>
+
+    <header>
+        <h1>✨ مَلاذك الهادئ ✨</h1>
+        <p>مساحة خاصة للهدوء والسكينة</p>
+    </header>
+
+    <div class="container">
+        <div class="card s1">
+            <div class="icon">📖</div>
+            <h2>آيات طمأنينة</h2>
+            <div id="t1" class="display-text">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
+            <button onclick="next(1)">ابدأ</button>
+        </div>
+
+        <div class="card s5">
+            <div class="icon">🎁</div>
+            <h2>مفاجأة لك</h2>
+            <div id="photo-wrap" onclick="openZoom()"><img id="my-photo" src="1.jpg"></div>
+            <div id="t5" class="display-text">جوه هنا حاجات بتفكرنا بكل لحظة حلوة..</div>
+            <button id="btn-surprise" onclick="showSurprise()">افتح المفاجأة</button>
+        </div>
+
+        <div class="card s2">
+            <div class="icon">💭</div>
+            <h2>فاكر لما؟</h2>
+            <div id="t2" class="display-text">لحظات مفيش زيها..</div>
+            <button onclick="next(2)">ابدأ</button>
+        </div>
+
+        <div class="card s3">
+            <div class="icon">🤍</div>
+            <h2>كلام ليك</h2>
+            <div id="t3" class="display-text">رسائل محتاج تسمعها..</div>
+            <button onclick="next(3)">ابدأ</button>
+        </div>
+
+        <div class="card s4">
+            <div class="icon">☁️</div>
+            <h2>نسمات هدوء</h2>
+            <div id="t4" class="display-text">خذ نفساً عميقاً..</div>
+            <button onclick="next(4)">ابدأ</button>
+        </div>
+    </div>
+
+    <script>
+        // إيموجيز الخلفية المتطايرة
+        const emojis = ['✨', '🌸', '☁️', '🎈', '🌙', '⭐', '🕊️'];
+        setInterval(() => {
+            const e = document.createElement('div');
+            e.className = 'emoji-fly';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.setProperty('--x', Math.random() * 100 + 'vw');
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 10000);
+        }, 1500);
+
+        const content = {
+            1: [
+                "﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ ✨", "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾ ✨", "﴿وَاصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا﴾ ✨", "﴿قُلِ اللَّهُ يُنَجِّيكُم مِّنْهَا وَمِن كُلِّ كَرْبٍ﴾ ✨", "﴿فَإِنِّي قَرِيبٌ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾ ✨", "﴿لَا تَخَفْ وَلَا تَحْزَنْ إِنَّا مُنَجُّوكَ﴾ ✨", "﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾ ✨", "﴿اللَّهُ لَطِيفٌ بِعِبَادِهِ﴾ ✨", "﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ﴾ ✨", "﴿إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ﴾ ✨"
+            ],
+            2: [
+                "فاكر أول مرة اتكلمنا؟ كنت مستغرب 'ياسمين' دي طلعت لك منين وإزاي.. 😂",
+                "فاكر لما قولتلي إنك مكنتش طايق ياسمين في الأول؟ أهو معرفة لذيذة ومطولة! 😉",
+                "فاكر أول مقابلة؟ كإننا عارفين بعض من سنين، مكنش فيه أي غربة.. ✨",
+                "فاكر الهدية؟ والـ Screen record وإنت بتفتحها وحضنك للمخدة؟ 🌚"
+            ],
+            3: [
+                "إنت إنسان جميل وتستحق كل حاجة حلوة في الدنيا.. ✨", "اليوم اللي بيعدي وإنت بخير ده إنجاز كبير.. 🌸", "على مهلك، مفيش حاجة تستاهل تضغط نفسك.. ☁️", "خليك دايمًا فخور بنفسك وباللي إنت بتوصله.. ❤️", "وجودك في حياة اللي حواليك بيعمل فرق كبير.. ✨"
+            ],
+            4: [
+                "ارخِ عضلاتك وخذ نفساً عميقاً.. 🌬️", "كل شيء سيكون على ما يرام في النهاية.. 🌱", "أنت الآن في مكانك الهادئ، اترك الهموم خلفك.. 🌙", "تأمل جمال اللحظة الحالية فقط.. ✨", "اليوم يوم جديد، ابدأه بقلب هادئ.. 🕊️"
+            ]
+        };
+
+        const indices = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        function next(n) {
+            const btn = event.target;
+            btn.innerText = "اللي بعده ✨";
+            const el = document.getElementById(`t${n}`);
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.innerText = content[n][indices[n]];
+                el.style.opacity = 1;
+                indices[n] = (indices[n] + 1) % content[n].length;
+            }, 300);
+        }
+
+        // منطق المفاجأة والصور
+        let photoIdx = 1;
+        function showSurprise() {
+            const wrap = document.getElementById('photo-wrap');
+            const text = document.getElementById('t5');
+            const btn = document.getElementById('btn-surprise');
+            const img = document.getElementById('my-photo');
+
+            if(wrap.style.display === 'none' || wrap.style.display === '') {
+                wrap.style.display = 'block';
+                text.innerText = "أول صورة لينا.. دوس عليها عشان تكبر! 🌸";
+                btn.innerText = "الصورة اللي بعدها ✨";
+            } else {
+                photoIdx = photoIdx === 1 ? 2 : 1;
+                img.style.opacity = 0;
+                setTimeout(() => {
+                    img.src = photoIdx + ".jpg";
+                    img.style.opacity = 1;
+                }, 300);
+            }
+        }
+
+        function openZoom() {
+            const modal = document.getElementById('photo-modal');
+            const modalImg = document.getElementById('modal-img');
+            const currentImg = document.getElementById('my-photo');
+            modalImg.src = currentImg.src;
+            modal.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
